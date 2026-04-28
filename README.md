@@ -1,104 +1,71 @@
-# PR2 - Machine Learning Practical Assignment
+# Wine Quality Classification - PR2 Practical Assignment
 
-## 📋 Overview
+## About
 
-This practical assignment aims to develop skills in using machine learning algorithms and analysing the results. The project involves selecting a dataset and applying both supervised and unsupervised machine learning algorithms to process and analyse it.
+This project applies supervised and unsupervised machine learning algorithms to the **Wine Quality Dataset (Red Wine)** to predict wine quality based on physicochemical properties.
 
-## 🗂️ Selected Dataset
+## Dataset
 
-**Dataset:** Wine Quality Dataset (Red Wine)
-- **Source:** UCI Machine Learning Repository
-- **Link:** https://archive.ics.uci.edu/dataset/186/wine+quality
-- **Format:** CSV
-- **Creator:** Paulo Cortez, University of Minho, Portugal
-- **Year:** 2009
-- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+**Wine Quality Dataset** — UCI Machine Learning Repository
+- **Source:** [UCI ML Repository](https://archive.ics.uci.edu/dataset/186/wine+quality)
+- **Creator:** Paulo Cortez, University of Minho, Portugal (2009)
+- **License:** CC BY 4.0
+- **File:** `winequality-red.csv`
+- **Data objects:** 1599
+- **Features:** 11 continuous physicochemical properties
+- **Target:** Quality score (3–8), categorized into 3 classes: Low (≤5), Medium (6), High (≥7)
 
-### Why This Dataset?
-- ✅ Suitable for classification task (quality column used as categorical target variable)
-- ✅ NOT the Iris or Penguin dataset
-- ✅ Meaningful classification problem (predicting wine quality from physicochemical properties)
-- ✅ Available in CSV format
-- ✅ Well-documented
-- ✅ 1599 data objects (>200)
-- ✅ 11 features + 1 target variable (within 7-12 range)
-- ✅ Predominantly continuous variables
-- ✅ Class labels available
+| Feature | Description | Range |
+|---------|-------------|-------|
+| fixed acidity | Tartaric acid (g/dm³) | 4.6 – 15.9 |
+| volatile acidity | Acetic acid (g/dm³) | 0.12 – 1.58 |
+| citric acid | Citric acid (g/dm³) | 0.0 – 1.0 |
+| residual sugar | Residual sugar (g/dm³) | 0.9 – 15.5 |
+| chlorides | Sodium chloride (g/dm³) | 0.012 – 0.611 |
+| free sulfur dioxide | Free SO₂ (mg/dm³) | 1.0 – 72.0 |
+| total sulfur dioxide | Total SO₂ (mg/dm³) | 6.0 – 289.0 |
+| density | Density (g/cm³) | 0.990 – 1.004 |
+| pH | pH value | 2.74 – 4.01 |
+| sulphates | Potassium sulphate (g/dm³) | 0.33 – 2.0 |
+| alcohol | Alcohol (% vol) | 8.4 – 14.9 |
 
-### Dataset Features
+## Project Structure
 
-| # | Feature | Description | Type | Range |
-|---|---------|-------------|------|-------|
-| 1 | fixed acidity | Fixed acidity (tartaric acid g/dm³) | Continuous | 4.6 - 15.9 |
-| 2 | volatile acidity | Volatile acidity (acetic acid g/dm³) | Continuous | 0.12 - 1.58 |
-| 3 | citric acid | Citric acid (g/dm³) | Continuous | 0.0 - 1.0 |
-| 4 | residual sugar | Residual sugar (g/dm³) | Continuous | 0.9 - 15.5 |
-| 5 | chlorides | Chlorides (sodium chloride g/dm³) | Continuous | 0.012 - 0.611 |
-| 6 | free sulfur dioxide | Free sulfur dioxide (mg/dm³) | Continuous | 1.0 - 72.0 |
-| 7 | total sulfur dioxide | Total sulfur dioxide (mg/dm³) | Continuous | 6.0 - 289.0 |
-| 8 | density | Density (g/cm³) | Continuous | 0.9901 - 1.0037 |
-| 9 | pH | pH value | Continuous | 2.74 - 4.01 |
-| 10 | sulphates | Sulphates (potassium sulphate g/dm³) | Continuous | 0.33 - 2.0 |
-| 11 | alcohol | Alcohol (% by volume) | Continuous | 8.4 - 14.9 |
-| 12 | quality | Quality score (target) | Categorical | 3 - 8 |
+| File | Description |
+|------|-------------|
+| `PR2_Part1_EN.py` | Part I — Data pre-processing, exploration, visualization, and normalization |
+| `PR2_Part2_EN.py` | Part II — Unsupervised ML: K-Means and Hierarchical Clustering |
+| `PR2_Part3_EN.py` | Part III — Supervised ML: Neural Network (MLP), Random Forest, kNN |
+| `winequality-red.csv` | Red wine quality dataset |
 
-**Target Variable:** `quality` → Divided into 3 classes for classification:
-- **Low:** quality ≤ 5
-- **Medium:** quality = 6
-- **High:** quality ≥ 7
+## How to Run
 
-## 📁 File Structure
+1. Open [Google Colab](https://colab.research.google.com/)
+2. Upload `winequality-red.csv` to the Colab environment
+3. Create 3 code cells and paste each Part file in order:
+   - **Cell 1:** `PR2_Part1_EN.py` → Runs preprocessing and saves normalized data
+   - **Cell 2:** `PR2_Part2_EN.py` → Runs clustering experiments
+   - **Cell 3:** `PR2_Part3_EN.py` → Runs classification experiments
+4. Run cells sequentially (Part 1 → Part 2 → Part 3)
+
+## Algorithms Used
+
+### Unsupervised Learning
+- **K-Means Clustering** — Silhouette analysis for k = 2 to 10
+- **Hierarchical Clustering** — Ward linkage with 2, 3, and 4 clusters
+
+### Supervised Learning
+- **Neural Network (MLPClassifier)** — 3 experiments with different architectures
+- **Random Forest** — 3 experiments with different tree counts and depths
+- **k-Nearest Neighbors (kNN)** — 3 experiments with different k values and metrics
+
+## Requirements
 
 ```
-ai2/
-├── README_PR2_GUIDE_EN.md       ← This file
-├── PR2_Part1_EN.py              ← Part I: Data Pre-processing & Exploration
-├── PR2_Part2_EN.py              ← Part II: Unsupervised Machine Learning
-├── PR2_Part3_EN.py              ← Part III: Supervised Machine Learning
-├── AI_Chat_Log_EN.md            ← AI tool usage conversation log
-├── PR2_Demo.ipynb               ← Demo notebook (reference)
-├── 2026_PR2_report_template.docx← Report template
-└── 2026_PR2_submitting_instructions.pdf ← Submission instructions
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+scipy
 ```
-
-## 📝 Assignment Sections
-
-### Part I: Data Pre-processing / Exploration
-1. Select and describe the dataset
-2. Convert to CSV format (if necessary)
-3. Convert text values to numerical values
-4. Handle missing values, outliers, correlated features, and duplicate data
-5. Check the need for normalization
-6. Visualization: Scatter plots, histograms, distributions, statistics
-7. Conclusions and analysis
-
-### Part II: Unsupervised Machine Learning
-1. Hierarchical Clustering (at least 3 experiments)
-2. K-Means (Silhouette coefficient for at least 5 different k values)
-3. Hyperparameter explanations
-4. Results and conclusions
-
-### Part III: Supervised Machine Learning
-1. Neural Networks (mandatory) + 2 freely chosen algorithms
-2. Train/test data split
-3. At least 3 experiments per algorithm (varying hyperparameters)
-4. Select the best model
-5. Evaluate on test dataset
-6. Performance comparison
-
-## 🔧 How to Use
-
-1. Download the Wine Quality dataset from Kaggle: https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009
-2. Open Google Colab and upload `winequality-red.csv`
-3. Create 3 code cells and paste each Part file (Part1 → Part2 → Part3)
-4. Run cells **in order** (Part 1 generates the normalized CSV used by Parts 2 and 3)
-5. Take screenshots of all outputs for the report
-6. Transfer results to the report template
-
-## ⚠️ Important Notes
-
-- Report must be submitted in `.docx` or `.pdf` format
-- If AI tools were used, a "Statement of use of AI tools" page must be included
-- Text generated by AI must be highlighted in a different color
-- Add project and dataset links to the title page
-- All figures and tables must be numbered and described
